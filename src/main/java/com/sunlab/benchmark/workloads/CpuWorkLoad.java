@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public class CpuWorkLoad {
 
-    double[][] works(){
+    public double[][] works(){
         var m1 = new double[100][100];
         var m2 = new double[100][100];
         for (int i = 0; i < m1.length; i++) {

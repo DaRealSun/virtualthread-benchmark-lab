@@ -1,5 +1,6 @@
 package com.sunlab.benchmark.virtual;
 
+import com.sunlab.benchmark.workloads.CpuWorkLoad;
 import com.sunlab.benchmark.workloads.IoWorkload;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.infra.Blackhole;
@@ -21,7 +22,7 @@ import java.util.concurrent.Future;
 public class VirtualThreadBenchMark {
 
     @Benchmark
-    public void ioWorkLoad(Blackhole bh){
+    public void ioWorkLoad_virtual(Blackhole bh){
         ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
         List<Future<String>> futures = new ArrayList<>();
         for (int i = 0; i < 1000; i++) {
@@ -37,5 +38,21 @@ public class VirtualThreadBenchMark {
             }
         }
         es.shutdown();
+    }
+
+    @Benchmark
+    public void cpuWorkLoad_virtual(Blackhole bh){
+        ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
+        List<Future<double[][]>> futures = new ArrayList<>();
+        for (int i = 0; i < 1000; i++) {
+            futures.add(es.submit(()-> new CpuWorkLoad().works()));
+        }
+        for(Future<double[][]> f: futures){
+            try {
+                bh.consume(f.get());
+            } catch (InterruptedException | ExecutionException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }
