@@ -1,0 +1,15 @@
+## Run 2 — I/O + CPU Workloads (CONTAMINATED — YouTube + Task Manager running)
+## Date: March 30, 2026
+## Environment: i5-12600K, 32GB RAM, JDK 25.0.2, Windows
+## NOTE: YouTube background music and Task Manager were open during this run
+## This caused unreliable CPU benchmark results (numbers flipped)
+
+Benchmark                                                   Mode  Cnt     Score     Error  Units
+c.s.b.traditional.FixedPoolBenchmark.cpuWorkload_fixedPool  avgt    3   905.963 ± 499.280  ms/op
+c.s.b.traditional.FixedPoolBenchmark.ioWorkLoad_fixedPool   avgt    3  1377.172 ± 120.279  ms/op
+c.s.b.virtual.VirtualThreadBenchMark.cpuWorkLoad_virtual    avgt    3   151.326 ±   2.098  ms/op
+c.s.b.virtual.VirtualThreadBenchMark.ioWorkLoad_virtual     avgt    3   202.767 ±  11.048  ms/op
+
+## RED FLAG: FixedPool CPU warmup jumped from 403ms to 910ms mid-warmup — clear sign of external interference
+## RED FLAG: Error margin of ±499.280 on FixedPool CPU — extremely unreliable
+## I/O results were consistent with Run 1 (not affected by background tasks since I/O is sleep-based)

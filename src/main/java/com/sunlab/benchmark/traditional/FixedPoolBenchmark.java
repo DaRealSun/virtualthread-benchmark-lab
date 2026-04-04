@@ -16,11 +16,14 @@ import java.util.concurrent.*;
 @Measurement(iterations = 3)
 @Fork(1)
 public class FixedPoolBenchmark {
+    @Param({"100", "500", "1000", "5000", "10000"})
+    int taskCount;
+
     @Benchmark
     public void ioWorkLoad_fixedPool(Blackhole blackHole){
         ExecutorService es = Executors.newFixedThreadPool(100);
         List<Future<String>> futureArray = new ArrayList<>();
-        for (int i = 0; i < 1000; i++) {
+        for (int i = 0; i < taskCount; i++) {
             futureArray.add(es.submit(()-> new IoWorkload().works()));
         }
 

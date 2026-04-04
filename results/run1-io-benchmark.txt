@@ -1,0 +1,9 @@
+## Run 1 — I/O Workload Only (First ever benchmark run)
+## Date: March 30, 2026
+## Environment: i5-12600K (10 cores, 16 logical), 32GB RAM, JDK 25.0.2, Windows
+
+Benchmark                                                  Mode  Cnt     Score    Error  Units
+c.s.b.traditional.FixedPoolBenchmark.ioWorkLoad_fixedPool  avgt    3  1383.903 ± 84.633  ms/op
+c.s.b.virtual.VirtualThreadBenchMark.ioWorkLoad            avgt    3   202.018 ±  5.908  ms/op
+
+## Key Result: Virtual threads 6.85x faster for I/O workload

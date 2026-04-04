@@ -19,13 +19,16 @@ import java.util.concurrent.Future;
 @Warmup(iterations = 2)
 @Measurement(iterations = 3)
 @Fork(1)
+
 public class VirtualThreadBenchMark {
+    @Param({"100", "500", "1000", "5000", "10000"})
+    int taskCount;
 
     @Benchmark
     public void ioWorkLoad_virtual(Blackhole bh){
         ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
         List<Future<String>> futures = new ArrayList<>();
-        for (int i = 0; i < 1000; i++) {
+        for (int i = 0; i < taskCount; i++) {
             futures.add(es.submit(()->new IoWorkload().works()));
         }
         for (Future<String> result: futures){
@@ -38,6 +41,7 @@ public class VirtualThreadBenchMark {
             }
         }
         es.shutdown();
+
     }
 
     @Benchmark

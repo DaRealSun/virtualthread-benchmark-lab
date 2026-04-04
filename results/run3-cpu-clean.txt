@@ -1,0 +1,11 @@
+## Run 3 — CPU Workloads Only (CLEAN — all background apps closed)
+## Date: March 30, 2026
+## Environment: i5-12600K (10 cores, 16 logical), 32GB RAM, JDK 25.0.2, Windows
+## Background: Closed YouTube, Task Manager, and other apps before running
+
+Benchmark                                                   Mode  Cnt    Score    Error  Units
+c.s.b.traditional.FixedPoolBenchmark.cpuWorkload_fixedPool  avgt    3  155.658 ±  7.269  ms/op
+c.s.b.virtual.VirtualThreadBenchMark.cpuWorkLoad_virtual    avgt    3  898.406 ± 18.732  ms/op
+
+## Key Result: FixedThreadPool(100) is 5.8x faster than VirtualThreads for CPU workload
+## Both benchmarks had low stdev and consistent iterations — clean environment confirmed
